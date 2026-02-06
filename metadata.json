@@ -1,0 +1,5 @@
+{
+  "name": "Unified School Management System",
+  "description": "A comprehensive web application for managing school operations, student profiles, course enrollments, and community involvement, integrated with Supabase.",
+  "requestFramePermissions": []
+}
