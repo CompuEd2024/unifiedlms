@@ -13,31 +13,37 @@ const createCommunityInvolvementActivity = async (data: any) => {
   if (error) throw error;
 };
 
-const getDistinctOrganizationNames = async (query: string) => {
+// Fix: Explicitly type the return of the map to ensure string[]
+const getDistinctOrganizationNames = async (query: string): Promise<string[]> => {
   const { data, error } = await supabase
     .from('community_involvement_activities')
     .select('organization_name')
     .ilike('organization_name', `%${query}%`);
   if (error) return [];
-  return [...new Set(data.map(item => item.organization_name))];
+  // Fix: Explicitly cast 'data' to the expected type to resolve TypeScript error
+  return [...new Set((data as Array<{ organization_name: string }>).map((item) => item.organization_name))];
 };
 
-const getDistinctSupervisorNames = async (query: string) => {
+// Fix: Explicitly type the return of the map to ensure string[]
+const getDistinctSupervisorNames = async (query: string): Promise<string[]> => {
   const { data, error } = await supabase
     .from('community_involvement_activities')
     .select('supervisor_name')
     .ilike('supervisor_name', `%${query}%`);
   if (error) return [];
-  return [...new Set(data.map(item => item.supervisor_name))];
+  // Fix: Explicitly cast 'data' to the expected type to resolve TypeScript error
+  return [...new Set((data as Array<{ supervisor_name: string }>).map((item) => item.supervisor_name))];
 };
 
-const getDistinctSupervisorContacts = async (query: string) => {
+// Fix: Explicitly type the return of the map to ensure string[]
+const getDistinctSupervisorContacts = async (query: string): Promise<string[]> => {
   const { data, error } = await supabase
     .from('community_involvement_activities')
     .select('supervisor_contact')
     .ilike('supervisor_contact', `%${query}%`);
   if (error) return [];
-  return [...new Set(data.map(item => item.supervisor_contact))];
+  // Fix: Explicitly cast 'data' to the expected type to resolve TypeScript error
+  return [...new Set((data as Array<{ supervisor_contact: string }>).map((item) => item.supervisor_contact))];
 };
 
 // --- MAIN COMPONENT ---

@@ -1,3 +1,5 @@
+// types.ts
+
 export enum ViewType {
   Dashboard = 'Dashboard',
   SchoolRegistration = 'SchoolRegistration',
@@ -5,21 +7,45 @@ export enum ViewType {
   StudentProfiles = 'StudentProfiles',
   CourseSections = 'CourseSections',
   StudentEnrollment = 'StudentEnrollment',
+  CourseEnrollment = 'CourseEnrollment',
   CommunityInvolvement = 'CommunityInvolvement',
 }
 
 export interface NavigationItem {
   id: ViewType;
   name: string;
-  icon: string; // Placeholder for icon class or SVG path
+  icon: string;
 }
 
 export interface Profile {
-  id: string; // Assuming UUID from Supabase
+  id: string;
   first_name: string;
   last_name: string;
-  oen: string; // Ontario Education Number or similar unique identifier
-  // Add other student profile fields as needed
+  oen: string;
+  role: 'admin' | 'teacher' | 'student' | 'parent';
+  school_id?: string | null;
+}
+
+export interface Course {
+  id: string;
+  course_name: string;
+  course_code: string;
+  credit_value?: number;
+}
+
+export enum EnrollmentStatus {
+  PENDING = 'pending',
+  ACTIVE = 'active',
+  COMPLETED = 'completed',
+  WITHDRAWN = 'withdrawn',
+}
+
+export interface Enrollment {
+  id?: string;
+  student_id: string;
+  course_id: string;
+  status: EnrollmentStatus;
+  enrolled_at?: string;
 }
 
 export enum ActivityStatus {
